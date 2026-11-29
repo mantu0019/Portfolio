@@ -94,7 +94,7 @@ const techLogos = [
 
 function LogoLoopImport() {
   return (
-    <section className="relative w-full overflow-hidden py-16 sm:py-20 lg:py-24">
+   <section className="relative w-full overflow-hidden pt-16 pb-4 sm:pt-20 sm:pb-6 lg:pt-24 lg:pb-6">
       {/* Section Heading */}
       <div className="mx-auto mb-10 max-w-5xl px-5 text-center sm:mb-14">
         <span className="text-xs font-semibold uppercase tracking-[4px] text-[#D4AF37]">

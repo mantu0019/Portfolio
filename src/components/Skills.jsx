@@ -309,7 +309,7 @@ function Skills() {
     <section
       ref={root}
       id="skills"
-      className="relative overflow-x-clip px-4 py-20 sm:px-5 lg:px-6"
+      className="relative overflow-x-clip px-4 pt-8 pb-8 sm:px-5 sm:pt-10 sm:pb-10 lg:px-6"
     >
       {/* Background glow */}
       <div className="sk-glow pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[min(90vw,720px)] -translate-x-1/2 -translate-y-1/2">
@@ -330,9 +330,7 @@ function Skills() {
               ))}
             </span>
           </h2>
-          <p className="sk-sub mt-4 text-base text-[#A0A5AD] sm:text-lg">
-            Technologies I use to bring ideas to life.
-          </p>
+          
         </div>
 
         <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-14">

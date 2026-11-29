@@ -1,11 +1,16 @@
- 
-import About from "./components/About";
-import HeroSection from "./components/HeroSection";
-import LogoLoopImport from "./components/LogoLoopImport";
+import { lazy, Suspense } from "react";
+
 import Nav from "./components/Nav";
 import ParticleField from "./components/ParticleField";
 import ScrollToTop from "./components/ScrollToTop";
-import Skills from "./components/Skills";
+import Loading from "./components/Loading";
+
+// Lazy Loaded Components
+const About = lazy(() => import("./components/About"));
+const Contact = lazy(() => import("./components/Contact"));
+const HeroSection = lazy(() => import("./components/HeroSection"));
+const ProjectSection = lazy(() => import("./components/ProjectSection"));
+const Skills = lazy(() => import("./components/Skills"));
 
 function App() {
   return (
@@ -20,15 +25,13 @@ function App() {
         <Nav />
 
         <main>
-          <HeroSection />
-
-          <About />
-
-          <Skills />
- 
-
-          {/* Projects */}
-          {/* Contact */}
+          <Suspense fallback={<Loading />}>
+            <HeroSection />
+            <About />
+            <Skills />
+            <ProjectSection />
+            <Contact />
+          </Suspense>
         </main>
 
       </div>
@@ -41,4 +44,3 @@ function App() {
 }
 
 export default App;
- 
