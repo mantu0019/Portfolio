@@ -490,7 +490,7 @@ const Nav = () => {
               data-magnetic
               type="button"
               onClick={openHireModal}
-              className="nav-item group flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[#D4AF37] px-5 py-2.5 text-[13px] font-semibold text-[#15130D] transition-[background-color,box-shadow] duration-300 hover:bg-[#E6C65C] hover:shadow-[0_5px_25px_rgba(212,175,55,0.25)]"
+              className=" cursor-pointer nav-item group flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[#D4AF37] px-5 py-2.5 text-[13px] font-semibold text-[#15130D] transition-[background-color,box-shadow] duration-300 hover:bg-[#E6C65C] hover:shadow-[0_5px_25px_rgba(212,175,55,0.25)]"
             >
               Hire Me
 

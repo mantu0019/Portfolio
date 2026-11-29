@@ -261,7 +261,7 @@ function About() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative flex min-h-screen items-center overflow-hidden px-4 py-24 sm:px-5 lg:px-6"
+      className="relative flex min-h-screen items-center overflow-x-clip px-4 py-24 sm:px-5 lg:px-6"
     >
       <div className="mx-auto grid w-full max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-10">
         {/* LEFT CONTENT */}

@@ -309,7 +309,7 @@ function Skills() {
     <section
       ref={root}
       id="skills"
-      className="relative overflow-hidden px-4 py-20 sm:px-5 lg:px-6"
+      className="relative overflow-x-clip px-4 py-20 sm:px-5 lg:px-6"
     >
       {/* Background glow */}
       <div className="sk-glow pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[min(90vw,720px)] -translate-x-1/2 -translate-y-1/2">
