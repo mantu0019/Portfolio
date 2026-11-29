@@ -4,8 +4,8 @@ import Nav from "./components/Nav";
 import ParticleField from "./components/ParticleField";
 import ScrollToTop from "./components/ScrollToTop";
 import Loading from "./components/Loading";
+import PerformanceProvider from "./components/PerformanceProvider";
 
-// Lazy Loaded Components
 const About = lazy(() => import("./components/About"));
 const Contact = lazy(() => import("./components/Contact"));
 const HeroSection = lazy(() => import("./components/HeroSection"));
@@ -14,32 +14,37 @@ const Skills = lazy(() => import("./components/Skills"));
 
 function App() {
   return (
-    <div className="relative isolate min-h-screen bg-[#0D1014]">
+    <PerformanceProvider>
+      {(performance) => (
+        <div className="relative isolate min-h-screen bg-[#0D1014]">
 
-      {/* Global Animated Background */}
-      <ParticleField />
+          {/* Global Animated Background */}
+          {performance.enableParticles && performance.isVisible && (
+            <ParticleField />
+          )}
 
-      {/* Website Content */}
-      <div className="relative z-10">
+          {/* Website Content */}
+          <div className="relative z-10">
 
-        <Nav />
+            <Nav />
 
-        <main>
-          <Suspense fallback={<Loading />}>
-            <HeroSection />
-            <About />
-            <Skills />
-            <ProjectSection />
-            <Contact />
-          </Suspense>
-        </main>
+            <main>
+              <Suspense fallback={<Loading />}>
+                <HeroSection />
+                <About />
+                <Skills />
+                <ProjectSection />
+                <Contact />
+              </Suspense>
+            </main>
 
-      </div>
+          </div>
 
-      {/* Back To Top */}
-      <ScrollToTop />
+          <ScrollToTop />
 
-    </div>
+        </div>
+      )}
+    </PerformanceProvider>
   );
 }
 
