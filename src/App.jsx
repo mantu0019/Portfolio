@@ -1,6 +1,8 @@
+import About from "./components/About";
 import HeroSection from "./components/HeroSection";
 import Nav from "./components/Nav";
 import ParticleField from "./components/ParticleField";
+import Skills from "./components/Skills";
 
 function App() {
   return (
@@ -14,8 +16,8 @@ function App() {
 
         <main>
            <HeroSection/>
-          {/* About */}
-          {/* Skills */}
+           <About/>
+           <Skills/>
           {/* Projects */}
           {/* Contact */}
         </main>

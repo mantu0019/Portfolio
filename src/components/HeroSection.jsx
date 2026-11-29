@@ -380,7 +380,7 @@ function HeroSection() {
             <div className="hero-social">
               <a
                 data-magnetic
-                href="https://github.com/"
+                href="https://github.com/mantu0019?tab=repositories"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
@@ -393,14 +393,14 @@ function HeroSection() {
             <div className="hero-social">
               <a
                 data-magnetic
-                href="https://linkedin.com/"
+                href="https://www.linkedin.com/in/mantu-kumar-702015377/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 className="block text-[#9299A3] transition-colors duration-300 hover:text-[#D4AF37]"
               >
                 <FaLinkedinIn size={20} />
-              </a>
+              </a>  
             </div>
           </div>
         </div>
@@ -414,7 +414,7 @@ function HeroSection() {
 
           {/* Card (tilt wrapper) */}
           <div ref={cardRef} className="relative">
-            <div className="card-main relative overflow-hidden rounded-2xl border border-white/[0.12] bg-[#111318]/90 shadow-[0_25px_80px_rgba(0,0,0,0.4)] backdrop-blur-2xl">
+             <div className="card-main relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] shadow-[0_25px_80px_rgba(0,0,0,0.2)] backdrop-blur-xl">
               {/* Terminal Header */}
               <div className="card-row flex items-center justify-between border-b border-white/[0.08] px-5 py-4 sm:px-7">
                 <div className="flex items-center gap-2">
@@ -424,7 +424,7 @@ function HeroSection() {
                 </div>
 
                 <span className="hidden font-mono text-xs text-[#686D79] sm:block">
-                  mantu@portfolio: ~
+                   mantukumar0019m@gmail.com
                 </span>
 
                 <Code2 size={17} className="text-[#D4AF37] sm:hidden" />
