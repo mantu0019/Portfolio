@@ -37,3 +37,49 @@
     --gn-pad: 3px !important;
   }
 }
+
+
+/* Hire Me Modal - Custom Gold Scrollbar */
+
+.hire-modal-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #d4af37 transparent;
+  scroll-behavior: smooth;
+}
+
+/* Chrome, Edge, Safari */
+
+.hire-modal-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.hire-modal-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 22px;
+}
+
+.hire-modal-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #f5dc83,
+    #d4af37,
+    #9f7c1c
+  );
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hire-modal-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    #ffe9a3,
+    #e6c65c,
+    #d4af37
+  );
+}
+
+/* Scrollbar corner */
+
+.hire-modal-scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}

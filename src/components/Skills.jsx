@@ -27,6 +27,7 @@ import {
   SiFigma,
   SiVite,
 } from "react-icons/si";
+import LogoLoopImport from "./LogoLoopImport";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -405,6 +406,7 @@ function Skills() {
           </ul>
         </div>
       </div>
+      <LogoLoopImport/>
     </section>
   );
 }
