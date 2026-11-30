@@ -29,7 +29,7 @@ const projects = [
       "Rate Limiting",
     ],
     github: "https://github.com/mantu0019/3_soen",
-    live: "https://devmate-sooty.vercel.app/dash",
+    live: "https://devmate-sooty.vercel.app/",
   },
 
   {
@@ -64,7 +64,7 @@ const projects = [
       "Rate Limiting",
     ],
     github: "https://github.com/mantu0019/GEN-AI",
-    live: "https://your-jobpilot-link.com",
+    live: "https://jobpilotai-lyart.vercel.app/",
   },
 ];
 
