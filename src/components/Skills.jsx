@@ -1,3 +1,417 @@
+// import React, { useLayoutEffect, useRef, useState } from "react";
+// import gsap from "gsap";
+// import { ScrollTrigger } from "gsap/ScrollTrigger";
+// import {
+//   FaHtml5,
+//   FaCss3Alt,
+//   FaSass,
+//   FaBootstrap,
+//   FaReact,
+//   FaNodeJs,
+//   FaGitAlt,
+//   FaGithub,
+// } from "react-icons/fa";
+// import { VscVscode } from "react-icons/vsc";
+// import {
+//   SiJavascript,
+//   SiTypescript,
+//   SiTailwindcss,
+//   SiNextdotjs,
+//   SiRedux,
+//   SiExpress,
+//   SiMongodb,
+//   SiFramer,
+//   SiGreensock,
+//   SiVercel,
+//   SiPostman,
+//   SiFigma,
+//   SiVite,
+// } from "react-icons/si";
+// import LogoLoopImport from "./LogoLoopImport";
+
+// gsap.registerPlugin(ScrollTrigger);
+
+// // Hero section wala same gold theme
+// const GOLD = "#D4AF37";
+// const GOLD_HI = "#E6C65C";
+
+// // NOTE: jin skills ke % tumne nahi diye (Vite / npm, Git, GitHub, Vercel, etc.)
+// // wo placeholder hain, apne hisaab se badal lena
+// const CATS = [
+//   {
+//     id: "frontend",
+//     label: "Frontend",
+//     skills: [
+//       { name: "HTML", level: 98, icon: FaHtml5 },
+//       { name: "CSS", level: 95, icon: FaCss3Alt },
+//       { name: "JavaScript", level: 90, icon: SiJavascript },
+//       { name: "TypeScript", level: 80, icon: SiTypescript },
+//       { name: "React", level: 92, icon: FaReact },
+//       { name: "Next.js", level: 80, icon: SiNextdotjs },
+//       { name: "Redux", level: 90, icon: SiRedux },
+//     ],
+//   },
+//   {
+//     id: "styling",
+//     label: "Styling",
+//     skills: [
+//       { name: "SCSS", level: 93, icon: FaSass },
+//       { name: "Tailwind", level: 95, icon: SiTailwindcss },
+//       { name: "Bootstrap", level: 98, icon: FaBootstrap },
+//     ],
+//   },
+//   {
+//     id: "backend",
+//     label: "Backend",
+//     skills: [
+//       { name: "Node.js", level: 90, icon: FaNodeJs },
+//       { name: "Express", level: 90, icon: SiExpress },
+//       { name: "MongoDB", level: 85, icon: SiMongodb },
+//     ],
+//   },
+//   {
+//     id: "animation",
+//     label: "Animation",
+//     skills: [
+//       { name: "GSAP", level: 90, icon: SiGreensock },
+//       { name: "Framer Motion", level: 89, icon: SiFramer },
+//     ],
+//   },
+//   {
+//     id: "tools",
+//     label: "Tools",
+//     skills: [
+//       { name: "VS Code", level: 99, icon: VscVscode },
+//       { name: "Postman", level: 90, icon: SiPostman },
+//       { name: "Figma", level: 40, icon: SiFigma },
+//       { name: "Vite / npm", level: 92, icon: SiVite },
+//     ],
+//   },
+//   {
+//     id: "devops",
+//     label: "DevOps",
+//     skills: [
+//       { name: "Git", level: 90, icon: FaGitAlt },
+//       { name: "GitHub", level: 95, icon: FaGithub },
+//       { name: "Vercel", level: 80, icon: SiVercel },
+//     ],
+//   },
+// ];
+
+// const ALL_TILES = CATS.flatMap((c) =>
+//   c.skills.map((s) => ({ ...s, cat: c.id })),
+// );
+
+// const DIM = 0.28;
+
+// function Skills() {
+//   const root = useRef(null);
+//   const listRef = useRef(null);
+//   const reduce = useRef(false);
+//   const busy = useRef(false);
+//   const firstRun = useRef(true);
+//   const activeRef = useRef("frontend");
+//   const [active, setActive] = useState("frontend");
+
+//   const current = CATS.find((c) => c.id === active);
+
+//   // Bars fill hote hain aur % count-up hota hai
+//   const playRows = () => {
+//     if (reduce.current || !listRef.current) return;
+//     const rows = listRef.current.querySelectorAll(".sk-row");
+//     gsap.fromTo(
+//       rows,
+//       { opacity: 0, x: -24 },
+//       { opacity: 1, x: 0, duration: 0.5, stagger: 0.08, ease: "power3.out" },
+//     );
+//     rows.forEach((row, i) => {
+//       const fill = row.querySelector(".sk-fill");
+//       const pct = row.querySelector(".sk-pct");
+//       const level = Number(row.dataset.level);
+//       const delay = 0.15 + i * 0.08;
+//       gsap.fromTo(
+//         fill,
+//         { scaleX: 0 },
+//         { scaleX: 1, duration: 1.1, delay, ease: "power3.out" },
+//       );
+//       const o = { v: 0 };
+//       gsap.to(o, {
+//         v: level,
+//         duration: 1.1,
+//         delay,
+//         ease: "power3.out",
+//         onUpdate: () => {
+//           pct.textContent = Math.round(o.v) + "%";
+//         },
+//       });
+//     });
+//   };
+
+//   useLayoutEffect(() => {
+//     const ctx = gsap.context(() => {
+//       const mm = gsap.matchMedia();
+
+//       mm.add("(prefers-reduced-motion: no-preference)", () => {
+//         reduce.current = false;
+
+//         // Heading letters + subtitle
+//         gsap.from(".sk-char", {
+//           yPercent: 110,
+//           rotate: 6,
+//           autoAlpha: 0,
+//           duration: 0.9,
+//           stagger: 0.05,
+//           ease: "power4.out",
+//           scrollTrigger: { trigger: ".sk-head", start: "top 85%" },
+//         });
+//         gsap.from(".sk-sub", {
+//           y: 20,
+//           autoAlpha: 0,
+//           duration: 0.7,
+//           delay: 0.3,
+//           ease: "power3.out",
+//           scrollTrigger: { trigger: ".sk-head", start: "top 85%" },
+//         });
+
+//         // Tabs
+//         gsap.from(".sk-tab", {
+//           y: 16,
+//           autoAlpha: 0,
+//           duration: 0.5,
+//           stagger: 0.07,
+//           ease: "power3.out",
+//           scrollTrigger: { trigger: ".sk-tabs", start: "top 88%" },
+//         });
+
+//         // Bars pehli baar scroll par bharte hain
+//         const rows = listRef.current.querySelectorAll(".sk-row");
+//         gsap.set(rows, { opacity: 0 });
+//         ScrollTrigger.create({
+//           trigger: listRef.current,
+//           start: "top 88%",
+//           once: true,
+//           onEnter: playRows,
+//         });
+
+//         // Icon tiles random order mein aate hain
+//         gsap.from(".sk-tile-wrap", {
+//           y: 26,
+//           scale: 0.85,
+//           autoAlpha: 0,
+//           duration: 0.55,
+//           ease: "back.out(1.7)",
+//           stagger: { each: 0.035, from: "random" },
+//           scrollTrigger: { trigger: ".sk-grid", start: "top 88%" },
+//         });
+
+//         // Glow: scroll par parallax + halka pulse (hero jaisa)
+//         gsap.to(".sk-glow", {
+//           yPercent: 14,
+//           ease: "none",
+//           scrollTrigger: {
+//             trigger: root.current,
+//             start: "top bottom",
+//             end: "bottom top",
+//             scrub: true,
+//           },
+//         });
+//         gsap.to(".sk-glow-pulse", {
+//           scale: 1.15,
+//           opacity: 0.6,
+//           duration: 3.2,
+//           ease: "sine.inOut",
+//           yoyo: true,
+//           repeat: -1,
+//         });
+//       });
+
+//       mm.add("(prefers-reduced-motion: reduce)", () => {
+//         reduce.current = true;
+//       });
+//     }, root);
+
+//     return () => ctx.revert();
+//     // eslint-disable-next-line react-hooks/exhaustive-deps
+//   }, []);
+
+//   // Tab badalne par: active category ke tiles chamakte hain, baaki dim
+//   useLayoutEffect(() => {
+//     activeRef.current = active;
+//     const tiles = root.current.querySelectorAll(".sk-tile");
+//     gsap.to(tiles, {
+//       opacity: (i, el) => (el.dataset.cat === active ? 1 : DIM),
+//       duration: reduce.current ? 0 : 0.4,
+//       ease: "power2.out",
+//       overwrite: "auto",
+//     });
+//     if (firstRun.current) {
+//       firstRun.current = false;
+//       return;
+//     }
+//     playRows();
+//     busy.current = false;
+//     // eslint-disable-next-line react-hooks/exhaustive-deps
+//   }, [active]);
+
+//   const switchTab = (id) => {
+//     if (id === active || busy.current) return;
+//     busy.current = true;
+//     if (reduce.current) {
+//       setActive(id);
+//       busy.current = false;
+//       return;
+//     }
+//     gsap.to(listRef.current.querySelectorAll(".sk-row"), {
+//       opacity: 0,
+//       x: 24,
+//       duration: 0.25,
+//       stagger: 0.04,
+//       ease: "power2.in",
+//       onComplete: () => setActive(id),
+//     });
+//   };
+
+//   const tileIn = (e) => {
+//     const el = e.currentTarget;
+//     gsap.to(el, {
+//       y: -5,
+//       opacity: 1,
+//       borderColor: "rgba(212,175,55,0.55)",
+//       duration: 0.3,
+//       ease: "power2.out",
+//       overwrite: "auto",
+//     });
+//     gsap.to(el.querySelector(".sk-icon"), {
+//       color: GOLD,
+//       scale: 1.15,
+//       rotate: -6,
+//       duration: 0.3,
+//     });
+//   };
+//   const tileOut = (e) => {
+//     const el = e.currentTarget;
+//     gsap.to(el, {
+//       y: 0,
+//       opacity: el.dataset.cat === activeRef.current ? 1 : DIM,
+//       borderColor: "rgba(255,255,255,0.1)",
+//       duration: 0.3,
+//       overwrite: "auto",
+//     });
+//     gsap.to(el.querySelector(".sk-icon"), {
+//       color: "#A0A5AD",
+//       scale: 1,
+//       rotate: 0,
+//       duration: 0.3,
+//     });
+//   };
+
+//   return (
+//     <section
+//       ref={root}
+//       id="skills"
+//       className="relative overflow-x-clip px-4 pt-8 pb-8 sm:px-5 sm:pt-10 sm:pb-10 lg:px-6"
+//     >
+//       {/* Background glow */}
+//       <div className="sk-glow pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[min(90vw,720px)] -translate-x-1/2 -translate-y-1/2">
+//         <div className="sk-glow-pulse h-full w-full rounded-full bg-[#D4AF37]/[0.06] blur-[100px]" />
+//       </div>
+
+//       <div className="relative mx-auto max-w-7xl">
+//         <div className="sk-head">
+//           <h2 className="text-5xl font-bold tracking-tight text-[#F1F0EC] sm:text-6xl lg:text-7xl">
+//             <span className="inline-block overflow-hidden pb-1 align-bottom">
+//               {"Skills".split("").map((ch, i) => (
+//                 <span
+//                   key={i}
+//                   className="sk-char inline-block will-change-transform"
+//                 >
+//                   {ch}
+//                 </span>
+//               ))}
+//             </span>
+//           </h2>
+          
+//         </div>
+
+//         <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
+//           {/* Left: tabs + bars */}
+//           <div>
+//             <div className="sk-tabs flex flex-wrap gap-2.5 p-1">
+//               {CATS.map((c) => {
+//                 const on = c.id === active;
+//                 return (
+//                   <button
+//                     key={c.id}
+//                     type="button"
+//                     onClick={() => switchTab(c.id)}
+//                     aria-pressed={on}
+//                     className={`sk-tab rounded-full border px-4 py-1.5 font-mono text-xs transition-[border-color,color,box-shadow,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/60 sm:text-sm ${
+//                       on
+//                         ? "border-[#D4AF37] bg-[#D4AF37]/[0.08] text-[#D4AF37]"
+//                         : "border-white/10 text-[#686D79] hover:border-[#D4AF37]/40 hover:text-[#D4AF37]"
+//                     }`}
+//                     style={{
+//                       boxShadow: on ? "0 0 0 4px rgba(212,175,55,0.14)" : "none",
+//                     }}
+//                   >
+//                     {c.label}
+//                   </button>
+//                 );
+//               })}
+//             </div>
+
+//             <div ref={listRef} className="mt-8 min-h-[21rem] space-y-5">
+//               {current.skills.map((s) => (
+//                 <div key={active + s.name} className="sk-row" data-level={s.level}>
+//                   <div className="flex items-baseline justify-between">
+//                     <span className="text-base text-[#F1F0EC]">{s.name}</span>
+//                     <span className="sk-pct font-mono text-xs text-[#666D78]">
+//                       {s.level}%
+//                     </span>
+//                   </div>
+//                   <div className="mt-2.5 h-[3px] w-full rounded-full bg-white/[0.08]">
+//                     <div
+//                       className="sk-fill h-full origin-left rounded-full"
+//                       style={{
+//                         width: `${s.level}%`,
+//                         background: `linear-gradient(90deg, ${GOLD}, ${GOLD_HI})`,
+//                       }}
+//                     />
+//                   </div>
+//                 </div>
+//               ))}
+//             </div>
+//           </div>
+
+//           {/* Right: chhote icon tiles */}
+//           <ul className="sk-grid grid grid-cols-4 content-start gap-3 sm:grid-cols-5">
+//             {ALL_TILES.map(({ name, icon: Icon, cat }) => (
+//               <li key={name} className="sk-tile-wrap">
+//                 <div
+//                   className="sk-tile flex h-[5.25rem] cursor-default flex-col items-center justify-center gap-2 rounded-xl border bg-white/[0.04] px-1 backdrop-blur-xl"
+//                   data-cat={cat}
+//                   style={{ borderColor: "rgba(255,255,255,0.1)" }}
+//                   onMouseEnter={tileIn}
+//                   onMouseLeave={tileOut}
+//                 >
+//                   <Icon className="sk-icon text-2xl text-[#A0A5AD]" />
+//                   <span className="max-w-full truncate font-mono text-[10px] text-[#686D79]">
+//                     {name}
+//                   </span>
+//                 </div>
+//               </li>
+//             ))}
+//           </ul>
+//         </div>
+//       </div>
+//       <LogoLoopImport/>
+//     </section>
+//   );
+// }
+
+// export default Skills;
+
+
 import React, { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,6 +424,7 @@ import {
   FaNodeJs,
   FaGitAlt,
   FaGithub,
+  FaCode,
 } from "react-icons/fa";
 import { VscVscode } from "react-icons/vsc";
 import {
@@ -31,12 +446,9 @@ import LogoLoopImport from "./LogoLoopImport";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Hero section wala same gold theme
 const GOLD = "#D4AF37";
 const GOLD_HI = "#E6C65C";
 
-// NOTE: jin skills ke % tumne nahi diye (Vite / npm, Git, GitHub, Vercel, etc.)
-// wo placeholder hain, apne hisaab se badal lena
 const CATS = [
   {
     id: "frontend",
@@ -96,6 +508,13 @@ const CATS = [
       { name: "Vercel", level: 80, icon: SiVercel },
     ],
   },
+  {
+    id: "problem-solving",
+    label: "Problem Solving",
+    skills: [
+      { name: "DSA", level: 70, icon: FaCode },
+    ],
+  },
 ];
 
 const ALL_TILES = CATS.flatMap((c) =>
@@ -115,26 +534,36 @@ function Skills() {
 
   const current = CATS.find((c) => c.id === active);
 
-  // Bars fill hote hain aur % count-up hota hai
   const playRows = () => {
     if (reduce.current || !listRef.current) return;
     const rows = listRef.current.querySelectorAll(".sk-row");
+
     gsap.fromTo(
       rows,
       { opacity: 0, x: -24 },
-      { opacity: 1, x: 0, duration: 0.5, stagger: 0.08, ease: "power3.out" },
+      {
+        opacity: 1,
+        x: 0,
+        duration: 0.5,
+        stagger: 0.08,
+        ease: "power3.out",
+      },
     );
+
     rows.forEach((row, i) => {
       const fill = row.querySelector(".sk-fill");
       const pct = row.querySelector(".sk-pct");
       const level = Number(row.dataset.level);
       const delay = 0.15 + i * 0.08;
+
       gsap.fromTo(
         fill,
         { scaleX: 0 },
         { scaleX: 1, duration: 1.1, delay, ease: "power3.out" },
       );
+
       const o = { v: 0 };
+
       gsap.to(o, {
         v: level,
         duration: 1.1,
@@ -154,7 +583,6 @@ function Skills() {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         reduce.current = false;
 
-        // Heading letters + subtitle
         gsap.from(".sk-char", {
           yPercent: 110,
           rotate: 6,
@@ -164,6 +592,7 @@ function Skills() {
           ease: "power4.out",
           scrollTrigger: { trigger: ".sk-head", start: "top 85%" },
         });
+
         gsap.from(".sk-sub", {
           y: 20,
           autoAlpha: 0,
@@ -173,7 +602,6 @@ function Skills() {
           scrollTrigger: { trigger: ".sk-head", start: "top 85%" },
         });
 
-        // Tabs
         gsap.from(".sk-tab", {
           y: 16,
           autoAlpha: 0,
@@ -183,9 +611,9 @@ function Skills() {
           scrollTrigger: { trigger: ".sk-tabs", start: "top 88%" },
         });
 
-        // Bars pehli baar scroll par bharte hain
         const rows = listRef.current.querySelectorAll(".sk-row");
         gsap.set(rows, { opacity: 0 });
+
         ScrollTrigger.create({
           trigger: listRef.current,
           start: "top 88%",
@@ -193,7 +621,6 @@ function Skills() {
           onEnter: playRows,
         });
 
-        // Icon tiles random order mein aate hain
         gsap.from(".sk-tile-wrap", {
           y: 26,
           scale: 0.85,
@@ -204,7 +631,6 @@ function Skills() {
           scrollTrigger: { trigger: ".sk-grid", start: "top 88%" },
         });
 
-        // Glow: scroll par parallax + halka pulse (hero jaisa)
         gsap.to(".sk-glow", {
           yPercent: 14,
           ease: "none",
@@ -215,6 +641,7 @@ function Skills() {
             scrub: true,
           },
         });
+
         gsap.to(".sk-glow-pulse", {
           scale: 1.15,
           opacity: 0.6,
@@ -234,20 +661,22 @@ function Skills() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Tab badalne par: active category ke tiles chamakte hain, baaki dim
   useLayoutEffect(() => {
     activeRef.current = active;
     const tiles = root.current.querySelectorAll(".sk-tile");
+
     gsap.to(tiles, {
       opacity: (i, el) => (el.dataset.cat === active ? 1 : DIM),
       duration: reduce.current ? 0 : 0.4,
       ease: "power2.out",
       overwrite: "auto",
     });
+
     if (firstRun.current) {
       firstRun.current = false;
       return;
     }
+
     playRows();
     busy.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -255,12 +684,15 @@ function Skills() {
 
   const switchTab = (id) => {
     if (id === active || busy.current) return;
+
     busy.current = true;
+
     if (reduce.current) {
       setActive(id);
       busy.current = false;
       return;
     }
+
     gsap.to(listRef.current.querySelectorAll(".sk-row"), {
       opacity: 0,
       x: 24,
@@ -273,6 +705,7 @@ function Skills() {
 
   const tileIn = (e) => {
     const el = e.currentTarget;
+
     gsap.to(el, {
       y: -5,
       opacity: 1,
@@ -281,6 +714,7 @@ function Skills() {
       ease: "power2.out",
       overwrite: "auto",
     });
+
     gsap.to(el.querySelector(".sk-icon"), {
       color: GOLD,
       scale: 1.15,
@@ -288,8 +722,10 @@ function Skills() {
       duration: 0.3,
     });
   };
+
   const tileOut = (e) => {
     const el = e.currentTarget;
+
     gsap.to(el, {
       y: 0,
       opacity: el.dataset.cat === activeRef.current ? 1 : DIM,
@@ -297,6 +733,7 @@ function Skills() {
       duration: 0.3,
       overwrite: "auto",
     });
+
     gsap.to(el.querySelector(".sk-icon"), {
       color: "#A0A5AD",
       scale: 1,
@@ -330,7 +767,6 @@ function Skills() {
               ))}
             </span>
           </h2>
-          
         </div>
 
         <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
@@ -339,6 +775,7 @@ function Skills() {
             <div className="sk-tabs flex flex-wrap gap-2.5 p-1">
               {CATS.map((c) => {
                 const on = c.id === active;
+
                 return (
                   <button
                     key={c.id}
@@ -351,7 +788,9 @@ function Skills() {
                         : "border-white/10 text-[#686D79] hover:border-[#D4AF37]/40 hover:text-[#D4AF37]"
                     }`}
                     style={{
-                      boxShadow: on ? "0 0 0 4px rgba(212,175,55,0.14)" : "none",
+                      boxShadow: on
+                        ? "0 0 0 4px rgba(212,175,55,0.14)"
+                        : "none",
                     }}
                   >
                     {c.label}
@@ -362,13 +801,20 @@ function Skills() {
 
             <div ref={listRef} className="mt-8 min-h-[21rem] space-y-5">
               {current.skills.map((s) => (
-                <div key={active + s.name} className="sk-row" data-level={s.level}>
+                <div
+                  key={active + s.name}
+                  className="sk-row"
+                  data-level={s.level}
+                >
                   <div className="flex items-baseline justify-between">
-                    <span className="text-base text-[#F1F0EC]">{s.name}</span>
+                    <span className="text-base text-[#F1F0EC]">
+                      {s.name}
+                    </span>
                     <span className="sk-pct font-mono text-xs text-[#666D78]">
                       {s.level}%
                     </span>
                   </div>
+
                   <div className="mt-2.5 h-[3px] w-full rounded-full bg-white/[0.08]">
                     <div
                       className="sk-fill h-full origin-left rounded-full"
@@ -383,7 +829,7 @@ function Skills() {
             </div>
           </div>
 
-          {/* Right: chhote icon tiles */}
+          {/* Right: icon tiles */}
           <ul className="sk-grid grid grid-cols-4 content-start gap-3 sm:grid-cols-5">
             {ALL_TILES.map(({ name, icon: Icon, cat }) => (
               <li key={name} className="sk-tile-wrap">
@@ -404,7 +850,8 @@ function Skills() {
           </ul>
         </div>
       </div>
-      <LogoLoopImport/>
+
+      <LogoLoopImport />
     </section>
   );
 }

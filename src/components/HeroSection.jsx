@@ -598,8 +598,7 @@ function HeroSection() {
                 {/* Skills */}
                 <div className="card-row border-t border-white/[0.08] bg-black/20 px-5 py-5 sm:px-7">
                   <p className="mb-4 font-mono text-xs text-[#686D79]">
-                    // TECHNOLOGIES I WORK WITH
-                  </p>
+                   </p>
 
                   <div className="flex flex-wrap gap-2">
                     {skills.map((skill) => (

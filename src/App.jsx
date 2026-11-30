@@ -5,6 +5,7 @@ import ParticleField from "./components/ParticleField";
 import ScrollToTop from "./components/ScrollToTop";
 import Loading from "./components/Loading";
 import PerformanceProvider from "./components/PerformanceProvider";
+import InspectorEasterEgg from "./components/InspectorEasterEgg";
 
 const About = lazy(() => import("./components/About"));
 const Contact = lazy(() => import("./components/Contact"));
@@ -35,6 +36,7 @@ function App() {
                 <Skills />
                 <ProjectSection />
                 <Contact />
+                <InspectorEasterEgg/>
               </Suspense>
             </main>
 
