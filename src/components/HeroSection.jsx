@@ -449,9 +449,9 @@ function HeroSection() {
               <div className="hero-btn">
                 <a
                   data-magnetic
-                  href="/public/Mantu_Kumar_resume.pdf"
+                  href="/Mantu_Kumar_resume.pdf"
                   download="Mantu_Kumar_Resume.pdf"
-                  className="group inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-6 py-3 text-sm font-medium text-[#E5E5E5] transition-colors duration-300 hover:border-[#D4AF37]/40 hover:text-[#D4AF37]"
+                  className="group inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-6 py-3 text-sm font-medium text-[#E5E5E5] transition-colors duration-300 hover:border-[#D4AF37]/40 hover:text-[#D4AF37]"
                 >
                   Download Resume
                   <Download
