@@ -326,7 +326,7 @@ function About() {
             </div>
           </div>
         </div>
-
+ 
         {/* RIGHT SIDE */}
         <div className="relative mx-auto w-full max-w-[560px]">
           {/* Background Glow */}

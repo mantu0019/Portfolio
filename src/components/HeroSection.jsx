@@ -1,11 +1,10 @@
- 
 import React, { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import TextPressure from "./TextPressure";
 import HireMe from "./HireMe";
 
-import { ArrowUpRight, Code2, Sparkles } from "lucide-react";
+import { ArrowUpRight, Code2, Sparkles, Download } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -411,7 +410,11 @@ function HeroSection() {
 
             {/* Buttons */}
 
+            {/* Buttons */}
+
             <div className="mt-8 flex flex-wrap items-center gap-4">
+              {/* EXPLORE PROJECTS */}
+
               <div className="hero-btn">
                 <a
                   data-magnetic
@@ -419,7 +422,6 @@ function HeroSection() {
                   className="group inline-flex items-center gap-2 rounded-xl bg-[#D4AF37] px-6 py-3 text-sm font-semibold text-[#15130D] transition-[background-color,box-shadow] duration-300 hover:bg-[#E6C65C] hover:shadow-[0_8px_30px_rgba(212,175,55,0.3)]"
                 >
                   Explore Projects
-
                   <ArrowUpRight
                     size={17}
                     className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
@@ -427,7 +429,7 @@ function HeroSection() {
                 </a>
               </div>
 
-              {/* LET'S TALK BUTTON */}
+              {/* LET'S TALK */}
 
               <div className="hero-btn">
                 <button
@@ -435,11 +437,28 @@ function HeroSection() {
                   type="button"
                   onClick={() => setIsHireOpen(true)}
                   aria-label="Open hire me contact form"
-                  className="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-6 py-3 text-sm font-medium text-[#E5E5E5] transition-colors duration-300 hover:border-[#D4AF37]/40 hover:text-[#D4AF37]"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-6 py-3 text-sm font-medium text-[#E5E5E5] transition-colors duration-300 hover:border-[#D4AF37]/40 hover:text-[#D4AF37]"
                 >
                   Let's Talk
                   <ArrowUpRight size={16} />
                 </button>
+              </div>
+
+              {/* DOWNLOAD RESUME */}
+
+              <div className="hero-btn">
+                <a
+                  data-magnetic
+                  href="/public/Mantu_Kumar_resume.pdf"
+                  download="Mantu_Kumar_Resume.pdf"
+                  className="group inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-6 py-3 text-sm font-medium text-[#E5E5E5] transition-colors duration-300 hover:border-[#D4AF37]/40 hover:text-[#D4AF37]"
+                >
+                  Download Resume
+                  <Download
+                    size={16}
+                    className="transition-transform duration-300 group-hover:translate-y-0.5"
+                  />
+                </a>
               </div>
             </div>
 
@@ -611,10 +630,7 @@ function HeroSection() {
 
       {/* HIRE ME MODAL */}
 
-      <HireMe
-        isOpen={isHireOpen}
-        onClose={() => setIsHireOpen(false)}
-      />
+      <HireMe isOpen={isHireOpen} onClose={() => setIsHireOpen(false)} />
     </>
   );
 }
