@@ -1,18 +1,15 @@
+ 
 import React, { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import TextPressure from "./TextPressure";
 import HireMe from "./HireMe";
 
-// Lucide icons
 import { ArrowUpRight, Code2, Sparkles } from "lucide-react";
-
-// React Icons
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Phone ki address bar hide/show hone par refresh na ho
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 const skills = [
@@ -24,7 +21,6 @@ const skills = [
   "Next.js",
 ];
 
-// Har letter alag animate hoga
 const Chars = ({ text }) =>
   text.split("").map((c, i) => (
     <span key={i} className="hero-char inline-block will-change-transform">
@@ -36,7 +32,6 @@ function HeroSection() {
   const sectionRef = useRef(null);
   const cardRef = useRef(null);
 
-  // HireMe modal state
   const [isHireOpen, setIsHireOpen] = useState(false);
 
   useLayoutEffect(() => {
@@ -54,7 +49,7 @@ function HeroSection() {
 
           if (!motion) return;
 
-          /* ===== Left content entrance (load par) ===== */
+          /* ===== Left content entrance ===== */
 
           const tl = gsap.timeline({
             defaults: { ease: "power3.out" },
@@ -62,14 +57,12 @@ function HeroSection() {
 
           tl.from(".hero-badge", {
             y: 20,
-            autoAlpha: 0,
             duration: 0.7,
           })
             .from(
               ".hero-hello",
               {
                 y: 20,
-                autoAlpha: 0,
                 duration: 0.6,
               },
               "-=0.4",
@@ -77,9 +70,7 @@ function HeroSection() {
             .from(
               ".hero-char",
               {
-                yPercent: 110,
                 rotate: 6,
-                autoAlpha: 0,
                 duration: 0.9,
                 stagger: 0.04,
                 ease: "power4.out",
@@ -90,7 +81,6 @@ function HeroSection() {
               ".hero-pressure",
               {
                 y: 30,
-                autoAlpha: 0,
                 duration: 0.8,
               },
               "-=0.5",
@@ -99,7 +89,6 @@ function HeroSection() {
               ".hero-desc",
               {
                 y: 24,
-                autoAlpha: 0,
                 duration: 0.7,
               },
               "-=0.5",
@@ -108,7 +97,6 @@ function HeroSection() {
               ".hero-btn",
               {
                 y: 24,
-                autoAlpha: 0,
                 duration: 0.6,
                 stagger: 0.1,
               },
@@ -118,7 +106,6 @@ function HeroSection() {
               ".hero-social",
               {
                 y: 16,
-                autoAlpha: 0,
                 duration: 0.5,
                 stagger: 0.08,
               },
@@ -139,7 +126,6 @@ function HeroSection() {
               })
               .from(".card-glow", {
                 scale: 0.6,
-                autoAlpha: 0,
                 duration: 1.4,
               })
               .from(
@@ -148,7 +134,6 @@ function HeroSection() {
                   y: 60,
                   rotationY: -18,
                   rotationX: 8,
-                  autoAlpha: 0,
                   duration: 1.1,
                   transformOrigin: "center center",
                 },
@@ -158,7 +143,6 @@ function HeroSection() {
                 ".card-row",
                 {
                   y: 18,
-                  autoAlpha: 0,
                   duration: 0.55,
                   stagger: 0.08,
                 },
@@ -168,7 +152,6 @@ function HeroSection() {
                 ".json-line",
                 {
                   x: -16,
-                  autoAlpha: 0,
                   duration: 0.45,
                   stagger: 0.09,
                 },
@@ -178,7 +161,6 @@ function HeroSection() {
                 ".skill-chip",
                 {
                   scale: 0.6,
-                  autoAlpha: 0,
                   duration: 0.45,
                   stagger: 0.06,
                   ease: "back.out(1.8)",
@@ -187,12 +169,10 @@ function HeroSection() {
               );
 
           if (desktop) {
-            // Laptop: card load par hi aata hai
             buildCardTl({ delay: 0.35 });
           }
 
           if (mobile) {
-            // Phone: card scroll karke paas pahunchne par aata hai
             buildCardTl({
               scrollTrigger: {
                 trigger: ".card-wrap",
@@ -202,7 +182,6 @@ function HeroSection() {
               },
             });
 
-            // Hero text scroll par halka upar jaake fade hota hai
             gsap.to(".hero-left", {
               yPercent: -8,
               autoAlpha: 0.25,
@@ -215,7 +194,6 @@ function HeroSection() {
               },
             });
 
-            // Skill chips ko halka pop
             gsap.fromTo(
               ".card-main",
               {
@@ -235,7 +213,7 @@ function HeroSection() {
             );
           }
 
-          /* ===== Glow parallax (dono par) ===== */
+          /* ===== Glow parallax ===== */
 
           gsap.to(".card-glow", {
             yPercent: mobile ? 18 : 12,
@@ -267,7 +245,7 @@ function HeroSection() {
             yoyo: true,
           });
 
-          /* ===== Mouse effects (sirf laptop/mouse par) ===== */
+          /* ===== Mouse effects ===== */
 
           const fine = window.matchMedia(
             "(hover: hover) and (pointer: fine)",
@@ -276,7 +254,6 @@ function HeroSection() {
           const cleanups = [];
 
           if (fine) {
-            // Card 3D tilt
             const card = cardRef.current;
 
             const rx = gsap.quickTo(card, "rotationX", {
@@ -316,7 +293,8 @@ function HeroSection() {
               card.removeEventListener("mouseleave", onCardLeave);
             });
 
-            // Magnetic buttons + icons
+            /* Magnetic buttons */
+
             gsap.utils.toArray("[data-magnetic]").forEach((el) => {
               const xTo = gsap.quickTo(el, "x", {
                 duration: 0.5,
@@ -367,8 +345,10 @@ function HeroSection() {
       >
         <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-10">
           {/* LEFT CONTENT */}
+
           <div className="hero-left relative z-10">
             {/* Availability */}
+
             <div className="hero-badge mb-7 inline-flex items-center gap-2.5 rounded-full border border-[#D4AF37]/20 bg-[#D4AF37]/[0.06] px-4 py-2">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
@@ -381,6 +361,7 @@ function HeroSection() {
             </div>
 
             {/* Heading */}
+
             <p className="hero-hello mb-2 text-lg font-medium text-[#A0A5AD] sm:text-xl">
               Hello, I'm
             </p>
@@ -392,6 +373,7 @@ function HeroSection() {
             </h1>
 
             {/* Text Pressure */}
+
             <div className="hero-pressure relative mt-3 h-[100px] w-full max-w-[550px] sm:h-[125px]">
               <TextPressure
                 text="MERN Developer"
@@ -415,6 +397,7 @@ function HeroSection() {
             </div>
 
             {/* Description */}
+
             <p className="hero-desc mt-5 max-w-xl text-sm leading-7 text-[#A0A5AD] sm:text-base sm:leading-8">
               I'm a{" "}
               <span className="font-medium text-[#D4AF37]">
@@ -427,6 +410,7 @@ function HeroSection() {
             </p>
 
             {/* Buttons */}
+
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <div className="hero-btn">
                 <a
@@ -444,13 +428,14 @@ function HeroSection() {
               </div>
 
               {/* LET'S TALK BUTTON */}
+
               <div className="hero-btn">
                 <button
                   data-magnetic
                   type="button"
                   onClick={() => setIsHireOpen(true)}
                   aria-label="Open hire me contact form"
-                  className=" cursor-pointer inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-6 py-3 text-sm font-medium text-[#E5E5E5] transition-colors duration-300 hover:border-[#D4AF37]/40 hover:text-[#D4AF37]"
+                  className="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-6 py-3 text-sm font-medium text-[#E5E5E5] transition-colors duration-300 hover:border-[#D4AF37]/40 hover:text-[#D4AF37]"
                 >
                   Let's Talk
                   <ArrowUpRight size={16} />
@@ -459,6 +444,7 @@ function HeroSection() {
             </div>
 
             {/* Social Links */}
+
             <div className="mt-9 flex items-center gap-5">
               <span className="hero-social text-xs tracking-widest text-[#666D79]">
                 FIND ME ON
@@ -493,16 +479,20 @@ function HeroSection() {
           </div>
 
           {/* RIGHT TERMINAL CARD */}
+
           <div className="card-wrap relative mx-auto w-full max-w-[510px]">
             {/* Background Glow */}
+
             <div className="card-glow absolute -inset-10">
               <div className="card-glow-pulse h-full w-full rounded-full bg-[#D4AF37]/[0.07] blur-[90px]" />
             </div>
 
-            {/* Card (tilt wrapper) */}
+            {/* Card */}
+
             <div ref={cardRef} className="relative">
               <div className="card-main relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] shadow-[0_25px_80px_rgba(0,0,0,0.2)] backdrop-blur-xl">
                 {/* Terminal Header */}
+
                 <div className="card-row flex items-center justify-between border-b border-white/[0.08] px-5 py-4 sm:px-7">
                   <div className="flex items-center gap-2">
                     <span className="h-3 w-3 rounded-full bg-[#EF5350]" />
@@ -518,6 +508,7 @@ function HeroSection() {
                 </div>
 
                 {/* Profile Header */}
+
                 <div className="card-row flex items-center gap-5 border-b border-white/[0.08] px-5 py-7 sm:px-7 sm:py-8">
                   <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border border-[#D4AF37]/50 shadow-[0_0_30px_rgba(212,175,55,0.12)]">
                     <img
@@ -544,6 +535,7 @@ function HeroSection() {
                 </div>
 
                 {/* Terminal Content */}
+
                 <div className="px-5 py-7 font-mono text-xs leading-7 sm:px-7 sm:text-sm">
                   <p className="json-line mb-3 text-[#666D79]">
                     $ cat about.json
@@ -596,9 +588,9 @@ function HeroSection() {
                 </div>
 
                 {/* Skills */}
+
                 <div className="card-row border-t border-white/[0.08] bg-black/20 px-5 py-5 sm:px-7">
-                  <p className="mb-4 font-mono text-xs text-[#686D79]">
-                   </p>
+                  <p className="mb-4 font-mono text-xs text-[#686D79]"></p>
 
                   <div className="flex flex-wrap gap-2">
                     {skills.map((skill) => (
@@ -618,6 +610,7 @@ function HeroSection() {
       </section>
 
       {/* HIRE ME MODAL */}
+
       <HireMe
         isOpen={isHireOpen}
         onClose={() => setIsHireOpen(false)}
