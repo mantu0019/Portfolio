@@ -18,7 +18,6 @@ function App() {
     <PerformanceProvider>
       {(performance) => (
         <div className="relative isolate min-h-screen bg-[#0D1014]">
-
           {/* Global Animated Background */}
           {performance.enableParticles && performance.isVisible && (
             <ParticleField />
@@ -26,7 +25,6 @@ function App() {
 
           {/* Website Content */}
           <div className="relative z-10">
-
             <Nav />
 
             <main>
@@ -36,14 +34,12 @@ function App() {
                 <Skills />
                 <ProjectSection />
                 <Contact />
-                <InspectorEasterEgg/>
+                <InspectorEasterEgg />
               </Suspense>
             </main>
-
           </div>
 
           <ScrollToTop />
-
         </div>
       )}
     </PerformanceProvider>
